@@ -265,12 +265,14 @@ const structuredData = {
             {paragraph}
           </p>
         ))}
-        <p class="mt-12 text-lg leading-relaxed text-zinc-300">
-          {t(
-            "Für alle ab 6 Jahren. Das Stück dauert rund 60 Minuten und kann in Theatern und Turnhallen gespielt werden.",
-            "For ages 6 and up. The show runs for about 60 minutes and can be performed in theatres and school gyms.",
-          )}
-        </p>
+        <dl class="mt-12 grid grid-cols-[max-content_1fr] gap-x-[clamp(20px,7%,52px)] gap-y-1.5 max-[450px]:text-[15px]">
+          <dt class="text-zinc-400">{t("Alter", "Age")}</dt>
+          <dd>{t("Ab 6 Jahren", "6 and up")}</dd>
+          <dt class="text-zinc-400">{t("Dauer", "Duration")}</dt>
+          <dd>{t("Ca. 60 Minuten", "Approx. 60 minutes")}</dd>
+          <dt class="text-zinc-400">{t("Spielorte", "Venues")}</dt>
+          <dd>{t("Theater und Turnhallen", "Theatres and school gyms")}</dd>
+        </dl>
         <div class="mt-8 flex flex-wrap gap-4">
           <a class="action-link" href="https://www.schuleundkultur.zh.ch/veranstaltung/13729/on-the-moon" target="_blank" rel="noopener noreferrer">
             {t("Angebot für Schulen (Kanton Zürich)", "For schools in the canton of Zurich")}
