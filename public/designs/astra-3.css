@@ -38,7 +38,7 @@ h2 { font-size: clamp(3rem, 11vw, 7rem); text-align: center; }
 .action-link { border-radius: .25rem; }
 @media (max-aspect-ratio: 1/1) {
   section:first-of-type > .inset-0 { left: 0; }
-  section:first-of-type > .inset-0::after { background: linear-gradient(#08050b99, transparent 48%); }
+  section:first-of-type > .inset-0::after { background: linear-gradient(#08050bdd, #08050b88 29%, transparent 48%); }
   section:first-of-type img { object-position: center top; }
   h1 { margin: 6svh auto 0; font-size: min(24vw, 15svh); transform: rotate(-9deg); }
 }

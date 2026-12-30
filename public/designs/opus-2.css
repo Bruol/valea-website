@@ -1,0 +1,210 @@
+/* Opus 2: Full moon
+   Light interior. The photograph becomes a full moon on cool paper, with
+   ink taken from the performer's ultramarine boots. */
+:root {
+  --ground: #f0f1fa;
+  --ink: #1b1650;
+  --heading: #2416b4;
+  --muted: #555079;
+  --accent: #b3125f;
+  --rule: #a9a8d0;
+  --control: #2416b4;
+  --ticket: #2416b4;
+  --on-ticket: #fff;
+  --ticket-hover: #b3125f;
+  --on-ticket-hover: #fff;
+  --focus: #b3125f;
+  --control-fill: #2416b4;
+  --on-control-fill: #fff;
+  --display: "OTM Young Serif", Georgia, serif;
+  --text: "Manrope Variable", sans-serif;
+  --ui: var(--text);
+}
+/* ---------- Shared foundations ---------- */
+html { background: var(--ground); }
+body { background: var(--ground); color: var(--ink); font-family: var(--text); }
+::selection { background: var(--ticket); color: var(--on-ticket); }
+:focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 4px !important; }
+#about, #dates, #contact, section:has([data-gallery-root]) { background: var(--ground); }
+[id] { scroll-margin-top: 1rem; }
+
+h2 {
+  font-family: var(--display);
+  color: var(--heading);
+  text-wrap: balance;
+}
+#about p { max-width: 66ch; text-wrap: pretty; hyphens: manual; }
+#about div:has(> span) { opacity: 1; text-transform: none; }
+#about div:has(> span) > span::before { background: var(--accent); }
+#about .action-link span { opacity: 1; }
+
+/* Secondary controls are outlined; only tickets are filled. */
+.action-link {
+  min-height: 3rem;
+  border: 1.5px solid var(--control);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--ui);
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.action-link:hover { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+[data-upcoming] .action-link[aria-label^="Tickets"] {
+  background: var(--ticket);
+  border-color: var(--ticket);
+  color: var(--on-ticket);
+  font-weight: 800;
+}
+[data-upcoming] .action-link[aria-label^="Tickets"]:hover {
+  background: var(--ticket-hover);
+  border-color: var(--ticket-hover);
+  color: var(--on-ticket-hover);
+}
+
+/* The date is the first thing read in every listing. */
+#dates article { background: none; }
+#dates article > div { min-width: 0; }
+#dates article > div > div { align-items: center; }
+#dates time {
+  flex-basis: 100%;
+  font-family: var(--display);
+  color: var(--heading);
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+#dates time + span { margin-top: .3rem; color: var(--muted); font-family: var(--ui); }
+#dates article[data-kind="workshop"] time + span { color: var(--accent); }
+#dates article p { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+#dates details { border-color: var(--rule); }
+#dates summary { color: var(--ink); min-height: 2.75rem; }
+#dates summary:hover { color: var(--accent); }
+[data-past] article { opacity: 1; }
+@media (min-width: 40rem) {
+  #dates .action-link { min-width: 9rem; }
+}
+
+/* Gallery controls stay legible over any photograph. */
+[data-gallery-root] > button {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--control-fill);
+  color: var(--on-control-fill);
+}
+[data-gallery-root] > button:hover { color: var(--on-ticket); background: var(--ticket); }
+[data-gallery-root] > button svg { width: .7rem; height: 1.25rem; }
+[data-gallery-root] figcaption { color: var(--muted); }
+
+#team div > span:first-child, #contact h3 {
+  color: var(--muted);
+  font-family: var(--ui);
+  text-transform: none;
+  letter-spacing: 0;
+}
+#team a, #contact a[href^="mailto"] { color: inherit; border-color: currentColor; }
+#team a:hover, #contact a:hover { color: var(--accent); border-color: currentColor; }
+#contact a { color: var(--ink); overflow-wrap: anywhere; }
+#team span.flex-col { gap: .3rem; }
+#contact p { font-variant-numeric: lining-nums; }
+#video iframe { background: #000; }
+#video p { opacity: 1; color: var(--muted); }
+footer p { text-transform: none; letter-spacing: 0; }
+footer img { opacity: .92; }
+
+/* ---------- Cover ---------- */
+body > section:first-of-type { --moon: min(116vw, 62svh); min-height: max(100svh, 40rem); background: var(--ground); }
+body > section:first-of-type > div:first-child {
+  inset: auto auto 3.5rem 50%;
+  width: var(--moon);
+  height: var(--moon);
+  translate: -50%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+body > section:first-of-type > div:first-child::after { background: none; }
+body > section:first-of-type img { object-position: 50% 62%; }
+body > section:first-of-type > div:nth-child(2) { padding-top: 1.25rem; }
+body > section:first-of-type > div:nth-child(2) > div { margin-bottom: clamp(.75rem, 3svh, 2rem); }
+body > section:first-of-type a { color: var(--ink); }
+body > section:first-of-type a:hover { color: var(--accent); }
+p[data-reveal="hero"] {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+h1[data-reveal="hero"] {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: min(20vw, 12.5svh);
+  line-height: .88;
+  letter-spacing: -.045em;
+  color: var(--heading);
+  text-shadow: none;
+}
+body > section:first-of-type > p { opacity: 1; color: var(--muted); right: 1.5rem; bottom: 1rem; }
+body > section:first-of-type > a { left: 1.5rem; bottom: .5rem; translate: none; padding: .5rem; margin-left: -.5rem; }
+@media (min-width: 48rem) and (min-aspect-ratio: 1) {
+  body > section:first-of-type { --moon: min(55vw, 88svh); }
+  body > section:first-of-type > div:first-child { inset: auto 3vw auto auto; top: 50%; translate: 0 -46%; }
+  body > section:first-of-type > div:nth-child(2) { position: absolute; inset: 0; display: flex; flex-direction: column; padding-bottom: 5.5rem; }
+  h1[data-reveal="hero"] { margin-block: auto; width: min-content; font-size: min(11.2vw, 25svh); }
+  body > section:first-of-type > a { left: 2.5rem; bottom: 2rem; }
+}
+
+/* Landscape phones: keep the whole cover within the short screen. */
+@media (max-height: 32rem) and (orientation: landscape) {
+  body > section:first-of-type { min-height: max(100svh, 22rem); }
+  body > section:first-of-type > div:nth-child(2) { padding-bottom: 2rem; }
+  body > section:first-of-type > div:nth-child(2) > div { margin-bottom: 0; }
+  body > section:first-of-type { --moon: min(50vw, 74svh); }
+  body > section:first-of-type > div:first-child { inset: auto 7rem 1rem auto; translate: none; }
+  body > section:first-of-type > a { left: 50%; bottom: .25rem; translate: -50%; }
+}
+
+/* ---------- Inside pages ---------- */
+h2 { font-weight: 400; font-size: clamp(2.75rem, 7vw, 5rem); line-height: 1; letter-spacing: -.035em; }
+#about p { font-size: 1.0625rem; line-height: 1.8; }
+#about p:first-child {
+  max-width: 27em;
+  margin-bottom: 2.75rem;
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  color: var(--heading);
+}
+#about div:has(> span) { font-weight: 700; padding-top: 0; gap: .75rem 1.75rem; }
+#about div:has(> span) > span::before { width: .7rem; height: .7rem; }
+
+section:has([data-gallery-root]) { padding-block: 1rem 3rem; }
+[data-gallery-root] img { border-radius: 0; }
+
+#dates { background: #fff; }
+[data-upcoming], [data-past] { gap: 0; }
+#dates article { padding: 1.6rem 0; border: 0; border-top: 2px solid var(--heading); }
+#dates time { font-size: clamp(1.6rem, 4vw, 2.35rem); line-height: 1.12; letter-spacing: -.025em; }
+#dates article p { margin-top: .35rem; font-size: 1.0625rem; }
+#dates details { margin-top: 0; border-top: 2px solid var(--heading); }
+[data-past] article { border-top: 1px solid var(--rule) !important; padding-block: 1.1rem !important; }
+#dates [data-past] time { font-size: 1.2rem; color: var(--ink); }
+
+/* The pink of the stage pillows marks the people behind the piece. */
+#team { background: #ffd6ee; --muted: #6b3259; --accent: #2416b4; }
+#team div > span:first-child { font-size: .9rem; }
+#team div > span:first-child + span { font-family: var(--display); font-size: 1.3rem; line-height: 1.4; }
+#team div > span + span > span:first-child { font-family: var(--display); font-size: inherit; color: var(--ink); }
+#video { background: var(--ground); }
+#video iframe { border-radius: 0; }
+#contact { background: #fff; }
+#contact h3 { font-size: .9rem; margin-bottom: .4rem; }
+#contact h3 + p { font-family: var(--display); font-size: 1.4rem; }
+footer { background: #1d1299; --focus: #ffd6ee; }
+footer p { color: #fff; font-family: var(--display); font-size: 1.35rem; }
+
+/* ---------- Embedded fonts, SIL Open Font License 1.1 (openfontlicense.org) ---------- */
+/* Young Serif, Copyright 2023 The Young Serif Project Authors */
+@font-face { font-family: "OTM Young Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/young-serif.woff2") format("woff2"); }

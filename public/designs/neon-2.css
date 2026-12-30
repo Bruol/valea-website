@@ -1,0 +1,930 @@
+/* ==========================================================================
+   NEON-2 — "Perigee"
+   Lunar Observatory · Cool Silver-Ice & Electric Indigo Modernism
+   Hero Composition: Asymmetric Lower-Left Stage Lockup + Architectural Top Rail
+   ========================================================================== */
+
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("./fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("./fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); }
+
+:root {
+  --obs-void: #050912;
+  --obs-deck: #0a101e;
+  --obs-panel: #0e1629;
+  --obs-panel-hover: #141f38;
+  --obs-line: rgba(182, 208, 255, 0.16);
+  --obs-line-strong: rgba(182, 208, 255, 0.36);
+
+  --obs-ink: #f3f7ff;
+  --obs-prose: #d0dbf0;
+  --obs-muted: #9eb1d1;
+  --obs-ice: #dceaff;
+  --obs-indigo: #8fa2ff;
+  --obs-violet: #c49dff;
+  --obs-cyan: #8bd8ff;
+  --obs-focus: #b9d2ff;
+
+  --font-display:
+    "Space Grotesk", "Manrope Variable", "Inter", "Segoe UI", sans-serif;
+  --font-body:
+    "Manrope Variable", "Manrope", "Inter", "Segoe UI", "Helvetica Neue", Arial,
+    sans-serif;
+}
+
+/* Base & Accessibility
+   -------------------------------------------------------------------------- */
+
+html {
+  background-color: var(--obs-void);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--obs-void);
+  color: var(--obs-prose);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(143, 162, 255, 0.35);
+  color: #ffffff;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+iframe:focus-visible {
+  outline: 2px solid var(--obs-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   HERO — Asymmetric Lower-Left Observatory Lockup
+   Directional cool-blue lighting sculpts lower-left title; upper & center-right
+   remain completely open for the suspended performer
+   ========================================================================== */
+
+body > section:first-of-type {
+  min-height: 100vh;
+  min-height: 100svh;
+  align-items: stretch;
+  background-color: var(--obs-void);
+}
+
+/* Cool lunar stage beam wash */
+body > section:first-of-type > div:first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      118deg,
+      rgba(96, 134, 255, 0.2) 0%,
+      rgba(138, 164, 255, 0.06) 36%,
+      transparent 64%
+    ),
+    radial-gradient(
+      circle at 82% 26%,
+      rgba(170, 206, 255, 0.14) 0%,
+      transparent 48%
+    );
+  mix-blend-mode: screen;
+}
+
+/* Directional bottom-left readability scrim — protects bright lower stage floor */
+body > section:first-of-type > div:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to top,
+      rgba(5, 9, 18, 0.96) 0%,
+      rgba(5, 9, 18, 0.78) 22%,
+      rgba(5, 9, 18, 0.08) 44%,
+      rgba(5, 9, 18, 0.06) 66%,
+      rgba(5, 9, 18, 0.62) 100%
+    ),
+    linear-gradient(
+      18deg,
+      rgba(5, 9, 18, 0.74) 0%,
+      rgba(5, 9, 18, 0.08) 40%,
+      transparent 68%
+    );
+}
+
+/* Mobile-safe performer framing */
+body > section:first-of-type > div:first-child img {
+  object-position: 60% 42%;
+  filter: contrast(1.06) saturate(1.02) hue-rotate(-8deg);
+}
+
+body > section:first-of-type > div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: 1rem 1.25rem 5.5rem;
+}
+
+/* Architectural Observatory Top Rail */
+body > section:first-of-type > div:nth-child(2) > div:first-child {
+  margin-bottom: 0;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid rgba(206, 224, 255, 0.22);
+}
+
+body > section:first-of-type > div:nth-child(2) > div:first-child > p {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 2.6vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--obs-ink);
+  padding-left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+body > section:first-of-type > div:nth-child(2) > div:first-child > p::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: var(--obs-ice);
+  box-shadow: 0 0 12px rgba(180, 212, 255, 0.9);
+  flex-shrink: 0;
+}
+
+/* Segmented Language Control */
+body > section:first-of-type nav {
+  background: rgba(5, 9, 18, 0.62);
+  border: 1px solid rgba(206, 224, 255, 0.24);
+  border-radius: 0.375rem;
+  padding: 0.15rem;
+  gap: 0.15rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+body > section:first-of-type nav a {
+  min-height: 2.35rem;
+  min-width: 2.4rem;
+  border-radius: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--obs-muted);
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+body > section:first-of-type nav a:hover {
+  color: #ffffff;
+  text-decoration: none;
+  background-color: rgba(206, 224, 255, 0.12);
+}
+
+body > section:first-of-type nav a[aria-current="page"] {
+  background-color: var(--obs-ice);
+  color: #050912;
+  text-decoration: none;
+}
+
+body > section:first-of-type nav + a {
+  border-radius: 0.375rem;
+  border: 1px solid rgba(206, 224, 255, 0.24);
+  background: rgba(5, 9, 18, 0.62);
+  color: var(--obs-ice);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+body > section:first-of-type nav + a:hover {
+  border-color: var(--obs-indigo);
+  background: rgba(143, 162, 255, 0.2);
+  color: #ffffff;
+}
+
+/* Asymmetric Lower-Left Geometric Display Lockup */
+body > section:first-of-type h1 {
+  align-self: flex-start;
+  margin: auto 0 0;
+  max-width: 11.5ch;
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--obs-indigo);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 10.4vw, 7.25rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--obs-ink);
+  text-shadow:
+    0 6px 32px rgba(5, 9, 18, 0.9),
+    0 0 36px rgba(143, 162, 255, 0.22);
+}
+
+/* Photo credit */
+body > section:first-of-type > p {
+  bottom: 0.95rem;
+  right: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: #c4d2eb;
+  opacity: 1;
+  text-shadow: 0 1px 6px rgba(5, 9, 18, 0.9);
+}
+
+/* Scroll cue — sharp architectural beacon */
+body > section:first-of-type > a[href="#about"] {
+  bottom: 1.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(206, 224, 255, 0.28);
+  background: rgba(5, 9, 18, 0.72);
+  color: var(--obs-ice);
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+body > section:first-of-type > a[href="#about"]:hover {
+  border-color: var(--obs-indigo);
+  background: rgba(143, 162, 255, 0.22);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   SECTION HEADINGS — Crisp Observatory Modernism
+   ========================================================================== */
+
+#dates h2,
+#team h2,
+#video h2,
+#contact h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 5vw, 3.65rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  color: var(--obs-ink);
+  margin-bottom: 2.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--obs-line);
+}
+
+/* ==========================================================================
+   ABOUT — Swiss Editorial Prose & Lunar Mission Specs
+   ========================================================================== */
+
+#about {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(143, 162, 255, 0.06) 0%,
+      transparent 16rem
+    ),
+    var(--obs-void);
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+#about > div {
+  max-width: 920px;
+}
+
+#about p {
+  max-width: 65ch;
+  font-size: 1.05rem;
+  line-height: 1.82;
+  color: var(--obs-prose);
+}
+
+#about p:first-of-type {
+  max-width: 48ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.52;
+  letter-spacing: -0.01em;
+  color: var(--obs-ink);
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--obs-indigo);
+  background: linear-gradient(
+    90deg,
+    rgba(143, 162, 255, 0.1),
+    rgba(143, 162, 255, 0.01) 85%
+  );
+  border-radius: 0 0.375rem 0.375rem 0;
+  margin-bottom: 2.25rem;
+}
+
+/* Key Facts as Architectural Spec Chips */
+#about [data-reveal-group] > div:first-of-type {
+  margin-top: 2.5rem;
+  padding-top: 0;
+  opacity: 1;
+  gap: 0.75rem;
+}
+
+#about [data-reveal-group] > div:first-of-type span {
+  padding: 0.55rem 0.95rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--obs-line);
+  background: rgba(14, 22, 41, 0.85);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--obs-ice);
+}
+
+#about [data-reveal-group] > div:first-of-type span::before {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 1px;
+  background-color: var(--obs-indigo);
+  margin-right: 0.65rem;
+}
+
+#about [data-reveal-group] > div:last-of-type {
+  margin-top: 2rem;
+  gap: 0.85rem;
+}
+
+/* ==========================================================================
+   BUTTONS — Sharp Filled Ice-Silver Tickets vs Architectural Secondary Wireframe
+   ========================================================================== */
+
+.action-link {
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  border: 1px solid var(--obs-line-strong);
+  background: rgba(14, 22, 41, 0.7);
+  padding: 0.625rem 1.4rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--obs-ice);
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.action-link:hover {
+  background: rgba(143, 162, 255, 0.18);
+  border-color: var(--obs-indigo);
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.action-link span {
+  opacity: 1;
+  color: var(--obs-indigo);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* PRIMARY FILLED TICKET CTA — Crisp luminous ice-silver solid block */
+#dates a.action-link[aria-label^="Tickets"] {
+  background: linear-gradient(180deg, #eff5ff 0%, #cfdffb 100%);
+  border-color: #f4f8ff;
+  color: #050912;
+  font-weight: 700;
+  padding-inline: 1.65rem;
+  box-shadow:
+    0 6px 20px rgba(120, 162, 255, 0.28),
+    inset 0 1px 0 #ffffff;
+}
+
+#dates a.action-link[aria-label^="Tickets"]:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #dceaff 100%);
+  border-color: #ffffff;
+  color: #03060d;
+  box-shadow: 0 10px 26px rgba(143, 162, 255, 0.42);
+  transform: translateY(-1.5px);
+}
+
+#dates a.action-link[aria-label^="Tickets"]:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   GALLERY — Precision Observatory Plate Carousel
+   ========================================================================== */
+
+#about + section {
+  background:
+    radial-gradient(
+      ellipse 75% 50% at 50% 50%,
+      rgba(105, 138, 255, 0.11),
+      transparent 72%
+    ),
+    var(--obs-deck);
+  border-top: 1px solid var(--obs-line);
+  border-bottom: 1px solid var(--obs-line);
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+[data-gallery-slide] img {
+  border-radius: 0.3rem;
+  box-shadow:
+    0 20px 50px rgba(2, 5, 14, 0.78),
+    0 0 0 1px rgba(196, 218, 255, 0.16);
+}
+
+[data-gallery-slide] figcaption {
+  margin-top: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  color: var(--obs-muted);
+}
+
+[data-gallery-prev],
+[data-gallery-next] {
+  width: 2.85rem;
+  height: 3.5rem;
+  padding: 0;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(206, 224, 255, 0.28);
+  background: rgba(5, 9, 18, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--obs-ice);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+[data-gallery-prev] svg,
+[data-gallery-next] svg {
+  width: 0.9rem;
+  height: 1.5rem;
+}
+
+[data-gallery-prev]:hover,
+[data-gallery-next]:hover {
+  border-color: var(--obs-indigo);
+  background: rgba(20, 31, 56, 0.95);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   DATES — Ephemeris Schedule Table Hierarchy
+   ========================================================================== */
+
+#dates {
+  background: var(--obs-void);
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+#dates > div {
+  max-width: 920px;
+}
+
+#dates [data-upcoming],
+#dates [data-past] {
+  gap: 0.875rem;
+}
+
+#dates article {
+  border-radius: 0.45rem;
+  border: 1px solid var(--obs-line);
+  border-left: 3px solid var(--obs-ice);
+  background: linear-gradient(
+    180deg,
+    rgba(16, 25, 46, 0.92),
+    rgba(11, 17, 32, 0.96)
+  );
+  padding: 1.3rem 1.4rem;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+#dates article:hover {
+  border-color: var(--obs-line-strong);
+  border-left-color: #ffffff;
+  background: var(--obs-panel-hover);
+  box-shadow: 0 12px 30px rgba(3, 6, 16, 0.55);
+}
+
+#dates article[data-kind="workshop"] {
+  border-left-color: var(--obs-violet);
+}
+
+#dates article[data-kind="panel"] {
+  border-left-color: var(--obs-cyan);
+}
+
+/* Level 1: High-contrast tabular date/time + crisp telemetry tag */
+#dates article > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin-bottom: 0.55rem;
+}
+
+#dates article time {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+  line-height: 1.18;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.015em;
+  color: var(--obs-ice);
+}
+
+#dates article > div > div > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(182, 208, 255, 0.28);
+  background: rgba(182, 208, 255, 0.1);
+  color: var(--obs-ice);
+}
+
+#dates article[data-kind="workshop"] > div > div > span {
+  border-color: rgba(196, 157, 255, 0.45);
+  background: rgba(196, 157, 255, 0.15);
+  color: #e6d3ff;
+}
+
+#dates article[data-kind="panel"] > div > div > span {
+  border-color: rgba(139, 216, 255, 0.45);
+  background: rgba(139, 216, 255, 0.14);
+  color: #d0f0ff;
+}
+
+/* Level 2: Venue & Note */
+#dates article > div > p {
+  margin-top: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--obs-ink);
+}
+
+#dates [data-no-dates]:not([hidden]) {
+  padding: 1.5rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--obs-line);
+  color: var(--obs-prose);
+}
+
+/* Past Dates Disclosure */
+#dates details {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--obs-line);
+  padding-top: 1.5rem;
+}
+
+#dates details > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  list-style: none;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--obs-line);
+  background: rgba(14, 22, 41, 0.65);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--obs-ice);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+#dates details > summary::-webkit-details-marker {
+  display: none;
+}
+
+#dates details > summary::before {
+  content: "+";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--obs-indigo);
+}
+
+#dates details[open] > summary::before {
+  content: "−";
+}
+
+#dates details > summary:hover {
+  border-color: var(--obs-indigo);
+  background: rgba(143, 162, 255, 0.14);
+  color: #ffffff;
+}
+
+/* Archival Past Dates */
+#dates [data-past] article {
+  background: rgba(10, 16, 30, 0.62);
+  border-color: rgba(182, 208, 255, 0.11);
+  border-left-color: rgba(158, 177, 209, 0.36);
+}
+
+#dates [data-past] article time {
+  color: #bccbe6;
+}
+
+#dates [data-past] article > div > p {
+  color: #dde6f7;
+  font-size: 1.05rem;
+}
+
+#dates [data-past] a.action-link,
+#dates [data-past] a.action-link[aria-label^="Tickets"] {
+  background: transparent;
+  border: 1px solid rgba(182, 208, 255, 0.26);
+  color: var(--obs-ice);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+#dates [data-past] a.action-link:hover,
+#dates [data-past] a.action-link[aria-label^="Tickets"]:hover {
+  background: rgba(143, 162, 255, 0.14);
+  border-color: var(--obs-indigo);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   TEAM — Structured Observatory Credits Matrix
+   ========================================================================== */
+
+#team {
+  background: var(--obs-deck);
+  border-top: 1px solid var(--obs-line);
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+#team > div {
+  max-width: 920px;
+}
+
+#team [data-reveal-group] {
+  gap: 0.75rem 1.75rem;
+}
+
+#team [data-reveal-group] > div {
+  padding: 0.95rem 1.1rem;
+  border-radius: 0.35rem;
+  border: 1px solid rgba(182, 208, 255, 0.11);
+  background: rgba(14, 22, 41, 0.48);
+  gap: 0.3rem;
+}
+
+#team [data-reveal-group] > div > span:first-child {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--obs-muted);
+}
+
+#team [data-reveal-group] > div > span:last-child {
+  font-size: 1rem;
+  color: var(--obs-ink);
+}
+
+#team a,
+#contact a[href^="mailto:"] {
+  color: var(--obs-ice);
+  border-bottom: 1px solid rgba(143, 162, 255, 0.55);
+  padding-bottom: 1px;
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+#team a:hover,
+#contact a[href^="mailto:"]:hover {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   VIDEO — Crisp Monitor Framing
+   ========================================================================== */
+
+#video {
+  background: var(--obs-deck);
+  padding-top: 3rem;
+  padding-bottom: 4.5rem;
+}
+
+#video > div {
+  max-width: 920px;
+}
+
+#video iframe {
+  border-radius: 0.4rem;
+  border: 1px solid rgba(182, 208, 255, 0.24);
+  box-shadow:
+    0 24px 60px rgba(2, 5, 14, 0.78),
+    0 0 0 1px rgba(143, 162, 255, 0.08);
+  background-color: #04070f;
+}
+
+#video > div > p {
+  margin-top: 1.15rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--obs-muted);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   CONTACT & FOOTER
+   ========================================================================== */
+
+#contact {
+  background: var(--obs-void);
+  border-top: 1px solid var(--obs-line);
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+#contact > div {
+  max-width: 920px;
+}
+
+#contact [data-reveal-group] > div {
+  padding: 1.4rem 1.5rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--obs-line);
+  border-top: 2px solid rgba(143, 162, 255, 0.45);
+  background: rgba(14, 22, 41, 0.65);
+}
+
+#contact h3 {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: var(--obs-indigo);
+  margin-bottom: 0.8rem;
+}
+
+#contact p {
+  color: var(--obs-ink);
+}
+
+#contact a[href*="instagram"] {
+  border-radius: 0.375rem;
+  border: 1px solid var(--obs-line-strong);
+  background: rgba(143, 162, 255, 0.08);
+  padding: 0.55rem 0.95rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--obs-ice);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+#contact a[href*="instagram"]:hover {
+  border-color: var(--obs-indigo);
+  background: rgba(143, 162, 255, 0.2);
+  color: #ffffff;
+}
+
+footer {
+  background-color: #070b15;
+  border-top: 1px solid var(--obs-line);
+  padding-top: 4rem;
+  padding-bottom: 4.5rem;
+}
+
+footer > div {
+  max-width: 920px;
+}
+
+footer p {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--obs-muted);
+}
+
+footer a {
+  border-radius: 0.375rem;
+  padding: 0.35rem;
+  display: inline-flex;
+}
+
+/* ==========================================================================
+   RESPONSIVE REFINEMENTS
+   ========================================================================== */
+
+@media (min-width: 640px) {
+  body > section:first-of-type > div:nth-child(2) {
+    padding: 1.4rem 2.5rem 5.5rem;
+  }
+
+  body > section:first-of-type h1 {
+    padding-left: 1.6rem;
+  }
+
+  #dates article {
+    padding: 1.45rem 1.7rem;
+  }
+
+  #dates article > div > p {
+    font-size: 1.22rem;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Desktop framing: performer elevated center-right above the lower-left title */
+  body > section:first-of-type > div:first-child img {
+    object-position: 54% 55%;
+  }
+
+  body > section:first-of-type h1 {
+    font-size: clamp(4.25rem, 9.6vw, 9rem);
+    max-width: 5.25em;
+  }
+
+  #about,
+  #dates,
+  #team,
+  #contact {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  #video {
+    padding-top: 4rem;
+    padding-bottom: 6rem;
+  }
+
+  #about + section {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

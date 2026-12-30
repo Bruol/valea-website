@@ -1,0 +1,217 @@
+/* Opus 3: Big top bill
+   A tall condensed circus bill against a quiet reading serif, printed in
+   the photograph's own ultramarine and pillow pink. */
+:root {
+  --ground: #140d72;
+  --deep: #0d0752;
+  --pink: #ffa9dc;
+  --ink: #fdf1fb;
+  --heading: #ffa9dc;
+  --muted: #c9c2f2;
+  --accent: #ffd257;
+  --rule: #5a52c4;
+  --control: #a9a1ee;
+  --ticket: #ffa9dc;
+  --on-ticket: #140d72;
+  --ticket-hover: #ffd257;
+  --on-ticket-hover: #140d72;
+  --focus: #ffd257;
+  --control-fill: #ffa9dc;
+  --on-control-fill: #140d72;
+  --display: "OTM League Gothic", Impact, "Arial Narrow", sans-serif;
+  --text: "OTM Newsreader", Georgia, serif;
+  --ui: "Manrope Variable", sans-serif;
+}
+/* ---------- Shared foundations ---------- */
+html { background: var(--ground); }
+body { background: var(--ground); color: var(--ink); font-family: var(--text); }
+::selection { background: var(--ticket); color: var(--on-ticket); }
+:focus-visible { outline: 3px solid var(--focus) !important; outline-offset: 4px !important; }
+#about, #dates, #contact, section:has([data-gallery-root]) { background: var(--ground); }
+[id] { scroll-margin-top: 1rem; }
+
+h2 {
+  font-family: var(--display);
+  color: var(--heading);
+  text-wrap: balance;
+}
+#about p { max-width: 66ch; text-wrap: pretty; hyphens: manual; }
+#about div:has(> span) { opacity: 1; text-transform: none; }
+#about div:has(> span) > span::before { background: var(--accent); }
+#about .action-link span { opacity: 1; }
+
+/* Secondary controls are outlined; only tickets are filled. */
+.action-link {
+  min-height: 3rem;
+  border: 1.5px solid var(--control);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--ui);
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.action-link:hover { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+[data-upcoming] .action-link[aria-label^="Tickets"] {
+  background: var(--ticket);
+  border-color: var(--ticket);
+  color: var(--on-ticket);
+  font-weight: 800;
+}
+[data-upcoming] .action-link[aria-label^="Tickets"]:hover {
+  background: var(--ticket-hover);
+  border-color: var(--ticket-hover);
+  color: var(--on-ticket-hover);
+}
+
+/* The date is the first thing read in every listing. */
+#dates article { background: none; }
+#dates article > div { min-width: 0; }
+#dates article > div > div { align-items: center; }
+#dates time {
+  flex-basis: 100%;
+  font-family: var(--display);
+  color: var(--heading);
+  font-variant-numeric: lining-nums;
+  text-wrap: balance;
+}
+#dates time + span { margin-top: .3rem; color: var(--muted); font-family: var(--ui); }
+#dates article[data-kind="workshop"] time + span { color: var(--accent); }
+#dates article p { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+#dates details { border-color: var(--rule); }
+#dates summary { color: var(--ink); min-height: 2.75rem; }
+#dates summary:hover { color: var(--accent); }
+[data-past] article { opacity: 1; }
+@media (min-width: 40rem) {
+  #dates .action-link { min-width: 9rem; }
+}
+
+/* Gallery controls stay legible over any photograph. */
+[data-gallery-root] > button {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--control-fill);
+  color: var(--on-control-fill);
+}
+[data-gallery-root] > button:hover { color: var(--on-ticket); background: var(--ticket); }
+[data-gallery-root] > button svg { width: .7rem; height: 1.25rem; }
+[data-gallery-root] figcaption { color: var(--muted); }
+
+#team div > span:first-child, #contact h3 {
+  color: var(--muted);
+  font-family: var(--ui);
+  text-transform: none;
+  letter-spacing: 0;
+}
+#team a, #contact a[href^="mailto"] { color: inherit; border-color: currentColor; }
+#team a:hover, #contact a:hover { color: var(--accent); border-color: currentColor; }
+#contact a { color: var(--ink); overflow-wrap: anywhere; }
+#team span.flex-col { gap: .3rem; }
+#contact p { font-variant-numeric: lining-nums; }
+#video iframe { background: #000; }
+#video p { opacity: 1; color: var(--muted); }
+footer p { text-transform: none; letter-spacing: 0; }
+footer img { opacity: .92; }
+
+/* ---------- Cover ---------- */
+body > section:first-of-type { min-height: max(100svh, 40rem); background: var(--ground); }
+body > section:first-of-type > div:first-child {
+  top: 15svh;
+  mask-image: linear-gradient(transparent, #000 22%);
+}
+body > section:first-of-type > div:first-child::after {
+  background: linear-gradient(transparent 78%, #0d0752d9);
+}
+body > section:first-of-type img { object-position: 50% 50%; }
+body > section:first-of-type > div:nth-child(2) { padding-top: 1.25rem; }
+body > section:first-of-type > div:nth-child(2) > div { margin-bottom: 1rem; }
+p[data-reveal="hero"] {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  letter-spacing: .01em;
+}
+body > section:first-of-type nav { font-family: var(--ui); }
+h1[data-reveal="hero"] {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: min(22.5vw, 32svh);
+  line-height: .86;
+  letter-spacing: -.005em;
+  white-space: nowrap;
+  color: var(--pink);
+  text-shadow: none;
+}
+body > section:first-of-type > p { opacity: 1; font-family: var(--ui); }
+body > section:first-of-type > a { color: var(--ink); padding: .5rem; bottom: 1.5rem; }
+@media (min-width: 48rem) and (min-aspect-ratio: 1) {
+  body > section:first-of-type > div:first-child {
+    top: 0;
+    left: 27%;
+    mask-image: linear-gradient(90deg, transparent, #000 26%);
+  }
+  body > section:first-of-type img { object-position: 50% 32%; }
+  h1[data-reveal="hero"] { width: min-content; white-space: normal; font-size: min(20vw, 30svh); }
+  body > section:first-of-type > div:nth-child(2) > div { margin-bottom: 2svh; }
+}
+
+/* Landscape phones: keep the whole cover within the short screen. */
+@media (max-height: 32rem) and (orientation: landscape) {
+  body > section:first-of-type { min-height: max(100svh, 22rem); }
+  body > section:first-of-type > div:nth-child(2) > div { margin-bottom: 0; }
+  body > section:first-of-type > div:nth-child(2) { padding-bottom: 2rem; }
+  h1[data-reveal="hero"] { font-size: 27svh; }
+}
+
+/* ---------- Inside pages ---------- */
+h2 {
+  font-weight: 400;
+  font-size: clamp(3.5rem, 19vw, 10rem);
+  line-height: .85;
+  text-transform: uppercase;
+}
+#about p { font-size: 1.2rem; line-height: 1.65; }
+#about p:first-child { max-width: 30em; margin-bottom: 2.5rem; font-size: clamp(1.45rem, 3vw, 1.95rem); line-height: 1.42; }
+#about div:has(> span) {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 3.4vw, 2.1rem);
+  line-height: 1.1;
+  color: var(--accent);
+  gap: .75rem 2rem;
+  padding-top: 0;
+}
+.action-link { border-radius: 0; }
+
+section:has([data-gallery-root]) { background: var(--deep); }
+[data-gallery-root] img { border-radius: 0; }
+[data-gallery-root] figcaption { font-family: var(--ui); }
+
+[data-upcoming], [data-past] { gap: 0; }
+#dates article { padding: 1.5rem 0; border: 0; border-top: 1px solid var(--rule); }
+#dates time { font-size: clamp(2.6rem, 6.6vw, 4rem); line-height: .95; color: var(--ink); }
+#dates article p { margin-top: .3rem; font-size: 1.2rem; }
+#dates [data-past] time { font-size: 1.9rem; }
+
+/* Pink bill, blue ink. */
+#team {
+  background: var(--pink);
+  --ink: #140d72; --heading: #140d72; --muted: #40246f; --accent: #8a0050; --focus: #140d72;
+  color: var(--ink);
+}
+#team div > span:first-child { font-size: .9rem; font-weight: 500; }
+#team div > span:first-child + span { font-size: 1.35rem; line-height: 1.35; }
+#team div > span + span > span:first-child { font-family: var(--text); font-size: inherit; font-weight: inherit; color: var(--ink); }
+#video { background: var(--deep); }
+#video iframe { border-radius: 0; }
+#video p { font-family: var(--ui); }
+#contact h3 { font-size: .9rem; font-weight: 500; margin-bottom: .3rem; }
+#contact p, #contact a { font-size: 1.25rem; }
+footer { background: var(--deep); }
+footer p { color: var(--pink); font-family: var(--display); font-size: 2rem; }
+
+/* ---------- Embedded fonts, SIL Open Font License 1.1 (openfontlicense.org) ---------- */
+/* League Gothic, Copyright 2010 The League Gothic Project Authors */
+@font-face { font-family: "OTM League Gothic"; font-style: normal; font-weight: 400; font-display: swap; src: url("./fonts/league-gothic.woff2") format("woff2"); }
+/* Newsreader, Copyright 2020 The Newsreader Project Authors */
+@font-face { font-family: "OTM Newsreader"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("./fonts/newsreader.woff2") format("woff2"); }
