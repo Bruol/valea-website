@@ -19,12 +19,19 @@ import Gallery from "../components/Gallery.astro";
 import Instagram from "../components/Instagram.astro";
 import { description } from "../description";
 import { getSchedule } from "../events";
+import { designs } from "../designs";
 
 export function getStaticPaths() {
-  return [{ params: { lang: undefined } }, { params: { lang: "en" } }];
+  return ["", ...designs.map(({ id }) => `designs/${id}`)].flatMap(base =>
+    (["de", "en"] as const).map(lang => ({
+      params: { lang: [base, lang === "en" && lang].filter(Boolean).join("/") || undefined },
+      props: { lang, base },
+    }))
+  );
 }
 
-const lang = Astro.params.lang === "en" ? "en" : "de";
+const { lang, base } = Astro.props;
+const home = base ? `/${base}/` : "/";
 const t = (de: string, en: string) => lang === "de" ? de : en;
 
 const supporterLogos = [
@@ -183,6 +190,12 @@ const structuredData = {
       type="application/ld+json"
       set:html={JSON.stringify(structuredData)}
     />
+    {base && (
+      <>
+        <meta name="robots" content="noindex" />
+        <link rel="stylesheet" href={`/${base}.css`} />
+      </>
+    )}
   </head>
   <body class="bg-zinc-950 font-sans leading-relaxed text-zinc-100 antialiased">
     <script src="../scripts/entrance.ts"></script>
@@ -211,7 +224,7 @@ const structuredData = {
             <nav aria-label={t("Sprache", "Language")} class="flex text-sm font-semibold tracking-wide">
               {(["de", "en"] as const).map(code => (
                 <a
-                  href={code === "de" ? "/" : "/en/"}
+                  href={code === "de" ? home : `${home}en/`}
                   hreflang={code}
                   lang={code}
                   aria-label={code === "de" ? "Deutsch" : "English"}

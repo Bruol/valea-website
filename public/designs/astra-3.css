@@ -1,0 +1,44 @@
+/* Lunar Waltz */
+@import "./astra.css";
+:root { --ink: #301323; --paper: #fff1ce; --hot: #ffbc9b; }
+
+/* A sloping title follows the lift of the acrobat's leg. */
+body > section:first-of-type { background: #08050b; }
+section:first-of-type > .inset-0 { left: 32%; }
+section:first-of-type img { object-position: center 55%; }
+section:first-of-type > .inset-0::after {
+  background: linear-gradient(to right, #08050b, transparent 42%), linear-gradient(#08050b99, transparent 22%);
+}
+h1, h2, #about p:first-child, #dates time {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+h1 {
+  color: var(--paper);
+  font-size: min(15vw, 34svh);
+  width: 3.65em;
+  letter-spacing: -.08em;
+  line-height: .79;
+  transform: rotate(-12deg);
+  margin-top: 17svh;
+  text-align: center;
+  text-shadow: 0 .018em .045em #24092066;
+}
+.mb-10 > p { text-transform: uppercase; letter-spacing: .09em; font-size: clamp(.9rem, 1.45vw, 1.5rem); }
+#about, #team { background: var(--paper); color: var(--ink); }
+#about p { margin-inline: auto; }
+#about p:first-child { font-size: clamp(1.95rem, 4vw, 3.6rem); text-align: center; text-wrap: balance; }
+#about .flex { justify-content: center; }
+h2 { font-size: clamp(3rem, 11vw, 7rem); text-align: center; }
+#dates { background: var(--hot); }
+#dates time { font-size: clamp(1.65rem, 3.6vw, 3rem); }
+#dates article { border-top: 1px solid; }
+#dates .action-link:hover { background: var(--paper); }
+.action-link { border-radius: .25rem; }
+@media (max-aspect-ratio: 1/1) {
+  section:first-of-type > .inset-0 { left: 0; }
+  section:first-of-type > .inset-0::after { background: linear-gradient(#08050b99, transparent 48%); }
+  section:first-of-type img { object-position: center top; }
+  h1 { margin: 6svh auto 0; font-size: min(24vw, 15svh); transform: rotate(-9deg); }
+}

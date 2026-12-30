@@ -1,0 +1,33 @@
+/* Solar Flare */
+@import "./astra.css";
+:root { --ink: #1e0c24; --paper: #fff0da; --hot: #ffae67; }
+
+/* A single line across the proscenium. */
+section:first-of-type > .absolute.inset-0::after {
+  background: linear-gradient(#09040fee, #100416aa 24%, transparent 49%);
+}
+section:first-of-type img { object-position: 50% 29%; }
+h1 {
+  color: var(--hot);
+  font-size: 14vw;
+  white-space: nowrap;
+  font-weight: 800;
+  line-height: .88;
+  letter-spacing: -.068em; word-spacing: .09em;
+  margin-left: -.05em;
+  transform: scaleY(1.15);
+  transform-origin: top left;
+}
+#about p:first-child, #team h2, #video h2 { color: var(--hot); font-weight: 800; }
+#dates { background: var(--hot); }
+#dates .action-link:hover { background: var(--paper); }
+.action-link, iframe { border-radius: 0; }
+h2 { text-transform: uppercase; font-weight: 800; }
+#team .uppercase, #contact h3 { color: var(--hot); }
+@media (max-aspect-ratio: 4/5) {
+  h1 { white-space: normal; font-size: 24vw; line-height: .83; transform: none; }
+  section:first-of-type img { object-position: 52% 15%; }
+}
+@media (min-aspect-ratio: 2/1) {
+  body > section:first-of-type { min-height: 51vw; }
+}

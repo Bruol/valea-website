@@ -1,0 +1,40 @@
+/* Pink Rigging */
+@import "./astra.css";
+:root { --ink: #220e34; --paper: #ffeaf4; --hot: #ff99ca; }
+
+/* Set the stage photograph beside a stacked playbill. */
+body > section:first-of-type { background: var(--hot); color: var(--ink); }
+section:first-of-type > .inset-0 { left: 49%; }
+section:first-of-type > .inset-0::after { background: linear-gradient(#10041899, transparent 18%); }
+section:first-of-type img { object-position: center 58%; }
+section:first-of-type .mb-10 > div { color: var(--paper); }
+h1 {
+  width: 2.99em;
+  font-size: min(14.4vw, 29svh);
+  font-weight: 800;
+  line-height: .84;
+  letter-spacing: -.075em; word-spacing: .09em;
+  margin-left: -.05em;
+}
+h1::first-line { letter-spacing: -.075em; }
+a[href="#about"] { background: var(--ink); color: var(--hot); }
+a[href="#about"]:hover { color: var(--ink); }
+#about, #contact { background: var(--paper); color: var(--ink); }
+#about p:first-child { font-weight: 700; }
+#about p:not(:first-child) { margin-left: auto; }
+#dates { background: var(--ink); color: var(--paper); }
+#dates time, h2 { color: var(--hot); }
+#contact h2 { color: var(--ink); }
+#dates [aria-label^="Tickets"] { background: var(--hot); color: var(--ink); border-color: var(--hot); }
+#dates .action-link:hover { background: var(--paper); }
+#team { background: var(--hot); color: var(--ink); }
+#team h2 { color: inherit; }
+#team .leading-\[1\.42\] { font-size: 1.4rem; letter-spacing: -.045em; }
+@media (max-aspect-ratio: 1/1) {
+  section:first-of-type > .inset-0 { left: 0; top: 37%; }
+  section:first-of-type img { object-position: center 65%; }
+  section:first-of-type .mb-10 > div, section:first-of-type .mb-10 a { color: inherit; }
+  body > section:first-of-type .mb-10 { margin-bottom: 1svh; }
+  h1 { width: auto; font-size: min(23vw, 13svh); line-height: .84; transform: none; text-align: right; text-wrap: balance; }
+  body > section:first-of-type { min-height: max(100svh, 41rem); }
+}

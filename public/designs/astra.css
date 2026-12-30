@@ -1,0 +1,33 @@
+body, body > section, footer { background: var(--ink); color: var(--paper); }
+body > section:first-of-type { min-height: 100svh; }
+body > section:first-of-type > .relative { padding: clamp(1rem, 3vh, 3rem) 4vw 0; }
+body > section:first-of-type .mb-10 { margin-bottom: 3vh; }
+.mb-10 > p { font-size: clamp(1rem, 2vw, 2rem); padding: 0; letter-spacing: -.035em; text-transform: none; font-weight: 800; }
+nav a[aria-current] { text-decoration-thickness: 2px; }
+h1 { margin: 0; text-shadow: none; }
+body > section:first-of-type > p { color: white; background: #130b1abb; padding: .2em .6em; opacity: 1; }
+a[href="#about"] { background: var(--hot); color: var(--ink); padding: .65rem; border-radius: 100%; bottom: 2.5rem; }
+a[href="#about"]:hover { background: var(--paper); }
+body :focus-visible { outline: 3px solid white; outline-offset: 3px; box-shadow: 0 0 0 7px #201126; }
+#about > div, section[id] > .mx-auto { max-width: 68rem; }
+#about p { max-width: 63ch; font-size: clamp(1.0625rem, 1.45vw, 1.25rem); line-height: 1.68; text-wrap: pretty; }
+#about p:first-child { max-width: 40ch; font-size: clamp(1.65rem, 3.15vw, 2.9rem); letter-spacing: -.04em; line-height: 1.22; margin-bottom: 1.5em; }
+#about .uppercase, #team .uppercase, #contact h3 { text-transform: none; font-weight: 700; opacity: 1; letter-spacing: 0; color: inherit; }
+#about span::before { background: currentColor; }
+#team a, #contact a, #dates summary, #dates article span { color: inherit; border-color: currentColor; }
+#contact a { overflow-wrap: anywhere; }
+#team a:hover, #contact a:hover, summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+h2 { font-size: clamp(2.25rem, 9vw, 6rem); line-height: 1; letter-spacing: -.065em; }
+.action-link { background: transparent; color: inherit; border: 1.5px solid currentColor; font-weight: 800; min-height: 3rem; }
+#dates { background: var(--paper); color: var(--ink); }
+#dates article, #dates details { border: 0; border-top: 2px solid currentColor; background: transparent; padding: 1.5rem 0; }
+[data-upcoming], [data-past] { gap: 0; }
+#dates time { font-size: clamp(1.4rem, 3vw, 2.45rem); font-weight: 800; line-height: 1.17; letter-spacing: -.045em; color: inherit; text-wrap: balance; }
+#dates article p { font-size: 1.1rem; }
+#dates .action-link { min-width: 9rem; }
+#dates [aria-label^="Tickets"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+body .action-link:hover, #dates .action-link:hover { color: var(--ink); background: var(--hot); border-color: var(--ink); }
+@media (max-width: 39.99rem) {
+  #dates .action-link { width: 100%; }
+  body > section:first-of-type .mb-10 { margin-bottom: 4vw; }
+}
