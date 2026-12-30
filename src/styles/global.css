@@ -60,3 +60,9 @@
     "Arial",
     sans-serif;
 }
+
+@layer components {
+  .action-link {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border border-[#b978d4] px-6 py-2 text-center text-sm font-semibold text-white transition hover:bg-[#804299] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b978d4];
+  }
+}
