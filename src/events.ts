@@ -98,6 +98,16 @@ const events: Event[] = [
     action: "directions",
   },
   {
+    start: "2027-04-07",
+    end: "2027-04-09",
+    venue: "Young Dance Festival Zug",
+    city: "Zug",
+    kind: "workshop",
+    note: { de: "Workshops für Schulen", en: "School workshops" },
+    url: "https://www.youngdance.ch/de/event/on_the_moon",
+    action: "info",
+  },
+  {
     start: "2027-05-05",
     venue: "Kulturstunde Basel",
     city: "Basel",

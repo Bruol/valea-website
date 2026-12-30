@@ -4,10 +4,9 @@ import { lastDay, type Event } from "../events";
 interface Props {
   event: Event;
   lang: "de" | "en";
-  past?: boolean;
 }
 
-const { event, lang, past } = Astro.props;
+const { event, lang } = Astro.props;
 const { start, end, venue, note, kind, action, url } = event;
 const german = lang === "de";
 const kinds = {
@@ -32,39 +31,27 @@ const when = time ? `${date} | ${time}` : date;
 const title = note ? `${venue} (${note[lang]})` : venue;
 ---
 
-<article data-until={lastDay(event)} data-kind={kind}>
+<article
+  data-until={lastDay(event)}
+  data-kind={kind}
+  class="border-l-[3px] border-transparent bg-white/[0.03] p-5 data-[kind=workshop]:border-[#b978d4] sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6"
+>
   <div>
     <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
       <time datetime={start} class="text-zinc-300">{when}</time>
-      <span class="font-semibold text-zinc-400">{kinds[kind]}</span>
+      <span class:list={["font-semibold", kind === "workshop" ? "text-[#d6a4ed]" : "text-zinc-400"]}>
+        {kinds[kind]}
+      </span>
     </div>
-    <p>{title}</p>
+    <p class="mt-2 text-lg leading-snug sm:text-xl">{title}</p>
   </div>
-  {!past && (
-    <a href={url} target="_blank" rel="noopener noreferrer"
-      class="action-link mt-5 shrink-0 sm:mt-0"
-      aria-label={`${actions[action]} – ${title}, ${when}`}>
-      {actions[action]}
-    </a>
-  )}
+  <a
+    href={url}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="action-link mt-5 shrink-0 sm:mt-0"
+    aria-label={`${actions[action]} – ${title}, ${when}`}
+  >
+    {actions[action]}
+  </a>
 </article>
-
-<style>
-  @reference "../styles/global.css";
-
-  :global([data-upcoming]) article {
-    @apply border-l-[3px] border-transparent bg-white/[0.03] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6;
-  }
-  :global([data-upcoming]) article[data-kind="workshop"] {
-    border-color: #b978d4;
-  }
-  :global([data-upcoming]) article[data-kind="workshop"] span {
-    color: #d6a4ed;
-  }
-  :global([data-upcoming]) p {
-    @apply mt-2 text-lg leading-snug sm:text-xl;
-  }
-  :global([data-past]) article {
-    @apply py-4;
-  }
-</style>
