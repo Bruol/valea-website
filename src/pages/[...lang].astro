@@ -208,7 +208,10 @@ const structuredData = {
             Cie. Youkali
           </p>
           <div class="flex items-center gap-1 sm:gap-5">
-            <nav aria-label={t("Sprache", "Language")} class="flex shrink-0 rounded-full border border-[#b978d4] bg-zinc-950/65 p-[3px] text-sm font-semibold tracking-wide">
+            <nav
+              aria-label={t("Sprache", "Language")}
+              class="flex shrink-0 rounded-full border border-[#a774be99] bg-[#0c0911c9] text-[13px] font-semibold leading-none tracking-wide"
+            >
               {(["de", "en"] as const).map(code => (
                 <a
                   href={code === "de" ? "/" : "/en/"}
@@ -216,9 +219,14 @@ const structuredData = {
                   lang={code}
                   aria-label={code === "de" ? "Deutsch" : "English"}
                   aria-current={lang === code ? "page" : undefined}
-                  class="inline-flex h-9 w-10 items-center justify-center first:rounded-l-full last:rounded-r-full uppercase text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-[current=page]:bg-[#804299] sm:w-12"
+                  class:list={[
+                    "group relative inline-flex h-9 w-10 items-center justify-center uppercase transition active:brightness-90 first:rounded-l-full first:pl-0.5 last:rounded-r-full last:pr-0.5 after:absolute after:inset-x-0 after:-inset-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white min-[621px]:w-[45px]",
+                    lang === code
+                      ? "bg-[#79438e] text-white shadow-[inset_0_1px_0_#ffffff13] hover:brightness-108"
+                      : "text-[#c5bdcb] hover:bg-white/5 hover:text-white",
+                  ]}
                 >
-                  {code}
+                  <span class="pointer-events-none transition-transform group-active:translate-y-px">{code}</span>
                 </a>
               ))}
             </nav>
