@@ -112,6 +112,7 @@ const events: Event[] = [
     venue: "Kulturstunde Basel",
     city: "Basel",
     kind: "show",
+    note: { de: "Schulaufführung", en: "School performance" },
     url: "https://www.kulturstunde.ch/",
     action: "info",
   },
