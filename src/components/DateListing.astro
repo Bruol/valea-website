@@ -1,0 +1,57 @@
+---
+import { lastDay, type Event } from "../events";
+
+interface Props {
+  event: Event;
+  lang: "de" | "en";
+}
+
+const { event, lang } = Astro.props;
+const { start, end, venue, note, kind, action, url } = event;
+const german = lang === "de";
+const kinds = {
+  show: "Show",
+  workshop: "Workshop",
+  panel: german ? "Podiumsdiskussion" : "Panel discussion",
+};
+const actions = {
+  tickets: "Tickets",
+  info: german ? "Mehr Infos" : "More info",
+  directions: german ? "Anfahrt" : "Directions",
+};
+const dateFormat = new Intl.DateTimeFormat(german ? "de-CH" : "en-GB", {
+  dateStyle: "long",
+  timeZone: "Europe/Zurich",
+});
+const date = end
+  ? dateFormat.formatRange(new Date(start), new Date(end))
+  : dateFormat.format(new Date(start));
+const time = start.slice(11, 16);
+const when = time ? `${date} | ${time}` : date;
+const title = note ? `${venue} (${note[lang]})` : venue;
+---
+
+<article
+  data-until={lastDay(event)}
+  data-kind={kind}
+  class="bg-white/[0.03] p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-6"
+>
+  <div>
+    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
+      <time datetime={start} class="text-zinc-300">{when}</time>
+      <span class:list={["font-semibold", kind === "workshop" ? "text-[#d6a4ed]" : "text-zinc-400"]}>
+        {kinds[kind]}
+      </span>
+    </div>
+    <p class="mt-2 text-lg leading-snug sm:text-xl">{title}</p>
+  </div>
+  <a
+    href={url}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="action-link mt-5 shrink-0 sm:mt-0"
+    aria-label={`${actions[action]} – ${title}, ${when}`}
+  >
+    {actions[action]}
+  </a>
+</article>

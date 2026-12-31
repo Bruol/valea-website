@@ -1,12 +1,59 @@
 ---
+interface Props {
+  lang: "de" | "en";
+}
+const { lang } = Astro.props;
+const german = lang === "de";
 const images = [
-  { src: "/imgs/On_The_Moon_ZQ_015.webp", alt: "Drei Performer:innen von ON THE MOON unter einem leuchtenden Mond", width: 1920, height: 1281 },
-  { src: "/imgs/On_The_Moon_ZQ_075.webp", alt: "Luftakrobatik in ON THE MOON", width: 1067, height: 1600 },
-  { src: "/imgs/On_The_Moon_ZQ_086.webp", alt: "Ensembleszene aus ON THE MOON im Zirkusquartier Zürich", width: 1600, height: 1067 },
-  { src: "/imgs/On_The_Moon_ZW_062.webp", alt: "Artistische Szene der Ideationsphase von ON THE MOON", width: 1281, height: 1920 },
-  { src: "/imgs/On_The_Moon_ZW_077.webp", alt: "Physical-Theatre-Szene aus ON THE MOON", width: 1920, height: 1281 },
-  { src: "/imgs/On_The_Moon_ZW_087.webp", alt: "Performer:innen erforschen den Mond in ON THE MOON", width: 1600, height: 1067 },
-  { src: "/imgs/On_The_Moon_ZW_141.webp", alt: "Abschlussszene der ON THE MOON Ideationsphase", width: 1600, height: 1067 },
+  {
+    de: "Zwei Artist*innen schweben über einer rot beleuchteten Stofflandschaft",
+    en: "Two aerialists float above a landscape of red fabric",
+  },
+  {
+    de: "Ein leuchtender Mond hängt zwischen den beiden Performer*innen",
+    en: "A glowing moon hangs between the two performers",
+  },
+  {
+    de: "Marquis’ McGee begleitet die Szene am Saxofon",
+    en: "Marquis’ McGee plays the saxophone as the performers move across the stage",
+  },
+  {
+    de: "Zwei Figuren im Raumanzug balancieren auf rot-weissem Stoff",
+    en: "Two figures in spacesuits balance on red and white fabric",
+  },
+  {
+    de: "Die Performer*innen bahnen sich einen Weg durch aufgeblähte Stoffberge",
+    en: "The performers make their way through billowing mountains of fabric",
+  },
+  {
+    de: "Zwei Figuren in silbernen Anzügen strecken ihre Arme ins Dunkel",
+    en: "Two figures in silver suits reach into the darkness",
+    width: 1600, height: 1600,
+  },
+  {
+    de: "Eine kniende Figur hält eine kleine Erdkugel in die Höhe",
+    en: "A kneeling performer holds a small globe aloft",
+    width: 1600, height: 1600,
+  },
+  {
+    de: "Marquis’ McGee erzeugt Geräusche an seinem Foley-Tisch",
+    en: "Marquis’ McGee creates sound effects at his Foley table",
+    width: 1067, height: 1600,
+    credit: "David Schelker",
+  },
+  {
+    de: "Ein Artist schwebt über einer zweiten Figur auf der Bühne",
+    en: "An aerialist floats above a second performer on stage",
+    width: 1067, height: 1600,
+  },
+  {
+    de: "Ein Kopf taucht zwischen orange leuchtenden Stoffbahnen auf",
+    en: "A head emerges between folds of glowing orange fabric",
+  },
+  {
+    de: "Das Publikum erkundet Hand in Hand die bunt beleuchtete Stofflandschaft",
+    en: "Audience members explore the colourful fabric landscape hand in hand",
+  },
 ];
 ---
 
@@ -14,7 +61,7 @@ const images = [
   <button
     class="absolute left-1.5 top-1/2 z-30 inline-flex -translate-y-1/2 items-center justify-center p-2 text-white/70 transition hover:-translate-x-0.5 hover:-translate-y-1/2 hover:text-white/95 active:-translate-y-1/2 active:scale-95 md:left-[clamp(0.6rem,2vw,2rem)] md:p-3"
     type="button"
-    aria-label="Vorheriges Bild"
+    aria-label={german ? "Vorheriges Bild" : "Previous image"}
     data-gallery-prev
   >
     <svg
@@ -33,23 +80,26 @@ const images = [
 
   <div
     class="overflow-x-auto overflow-y-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-    aria-label="Horizontale Bildergalerie"
+    aria-label={german ? "Horizontale Bildergalerie" : "Photo gallery"}
     data-gallery-viewport
   >
     <div class="flex items-center gap-[clamp(0.9rem,2vw,1.6rem)] px-3 md:px-[clamp(1rem,3vw,3rem)]">
-      {images.map((img) => (
+      {images.map((img, index) => (
         <figure class="m-0 shrink-0" data-gallery-slide>
           <img
-            src={img.src}
-            alt={img.alt}
-			width={img.width}
-			height={img.height}
+            src={`/imgs/otm-${index + 1}.webp`}
+            alt={img[lang]}
+            width={img.width ?? 1920}
+            height={img.height ?? 1280}
             loading="lazy"
             decoding="async"
             fetchpriority="low"
             draggable="false"
             class="block h-[clamp(220px,56vw,440px)] w-auto max-w-[clamp(290px,82vw,680px)] select-none rounded-[0.35rem] object-contain [filter:saturate(0.55)] [transform:scale(0.9)] [transform-origin:center] [will-change:transform,filter] md:h-[clamp(230px,45vw,620px)] md:max-w-[clamp(320px,70vw,980px)]"
           />
+          <figcaption class="mt-2 text-center text-xs text-zinc-400">
+            © {img.credit ?? "Matthias Wäckerlin"}
+          </figcaption>
         </figure>
       ))}
     </div>
@@ -58,7 +108,7 @@ const images = [
   <button
     class="absolute right-1.5 top-1/2 z-30 inline-flex -translate-y-1/2 items-center justify-center p-2 text-white/70 transition hover:translate-x-0.5 hover:-translate-y-1/2 hover:text-white/95 active:-translate-y-1/2 active:scale-95 md:right-[clamp(0.6rem,2vw,2rem)] md:p-3"
     type="button"
-    aria-label="Nächstes Bild"
+    aria-label={german ? "Nächstes Bild" : "Next image"}
     data-gallery-next
   >
     <svg

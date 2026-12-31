@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import "../styles/global.css";
-import Gallery from "../components/Gallery.astro";
 import heroImageWebp from "../assets/On_The_Moon_ZW_111kopie.webp";
 import ethLogo from "../assets/eth_logo_kurz_neg.webp";
 import uniBernLogo from "../assets/uni bern logo.webp";
@@ -14,6 +13,19 @@ import migrosKulturprozentLogo from "../assets/supporters/migros-kulturprozent.w
 import ssaLogo from "../assets/supporters/ssa.webp";
 import stadtZuerichKulturLogo from "../assets/supporters/stadt-zuerich-kultur.webp";
 import stiftungAnneMarieSchindlerLogo from "../assets/supporters/stiftung-anne-marie-schindler.webp";
+
+import Dates from "../components/Dates.astro";
+import Gallery from "../components/Gallery.astro";
+import Instagram from "../components/Instagram.astro";
+import { description } from "../description";
+import { getSchedule } from "../events";
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: "en" } }];
+}
+
+const lang = Astro.params.lang === "en" ? "en" : "de";
+const t = (de: string, en: string) => lang === "de" ? de : en;
 
 const supporterLogos = [
   {
@@ -49,68 +61,18 @@ const supporterLogos = [
   },
 ];
 
-const performanceDates = [
-  {
-    date: "27. September 2026",
-    title: "Podiumsdiskussion, Swiss Space Museum Regensdorf",
-    url: "https://eventfrog.ch/de/p/kunst-ausstellungen/kultur/on-the-moon-wenn-weltraumforschung-auf-kunst-trifft-7499800650567443282.html",
-    buttonLabel: "Tickets",
-  },
-  {
-    date: "23. Oktober 2026 | 20:00",
-    title: "Zirkusquartier Zürich (Premiere)",
-    url: "https://zirkusquartier.ch/veranstaltungen/on-the-moon/?vorstellung=25959",
-    buttonLabel: "Tickets",
-  },
-  {
-    date: "24. Oktober 2026 | 18:00",
-    title: "Zirkusquartier Zürich",
-    url: "https://zirkusquartier.ch/veranstaltungen/on-the-moon/?vorstellung=25960",
-    buttonLabel: "Tickets",
-  },
-  {
-    date: "25. Oktober 2026 | 17:00",
-    title: "Zirkusquartier Zürich",
-    url: "https://zirkusquartier.ch/veranstaltungen/on-the-moon/?vorstellung=25961",
-    buttonLabel: "Tickets",
-  },
-  {
-    date: "26./27. Oktober 2026",
-    title: "Zirkusquartier Zürich (Schulaufführungen)",
-    url: "https://www.schuleundkultur.zh.ch/veranstaltung/13564/on-the-moon",
-    buttonLabel: "Mehr Infos",
-  },
-  {
-    date: "8. November 2026 | 18:30",
-    title: "Zirkusquartier Zürich (Brücki 235 Aufführungsfenster)",
-    url: "https://bruecki235.ch/agenda/auffuehrungsfenster13-zq-2",
-    buttonLabel: "Tickets",
-  },
-  {
-    date: "10. Januar 2027 | 10:00",
-    title: "Südpol Luzern",
-    url: "https://www.sudpol.ch/",
-    buttonLabel: "Tickets",
-  },
-  {
-    date: "17. März 2027 | 15:00",
-    title: "Kulturmärz Wetzikon",
-    ticketStatus: "Tickets bald",
-  },
-  {
-    date: "5. Mai 2027",
-    title: "Kulturstunde Basel (Schulaufführung)",
-    url: "https://www.kulturstunde.ch/",
-    buttonLabel: "Mehr Infos",
-  },
-];
-
 const siteUrl = "https://youkali.ch/";
-const pageTitle =
-  "ON THE MOON – Zeitgenössischer Zirkus für junges Publikum | Cie. Youkali";
-const pageDescription =
-  "ON THE MOON verbindet Luftakrobatik, Physical Theatre, Tanz und Live-Sound zu einem zeitgenössischen Zirkusstück für junges Publikum in Zürich.";
-const shareImageUrl = `${siteUrl}imgs/On_The_Moon_ZW_077.webp`;
+const pageUrl = t(siteUrl, `${siteUrl}en/`);
+const pageTitle = t(
+  "ON THE MOON – Zeitgenössischer Zirkus für junges Publikum | Cie. Youkali",
+  "ON THE MOON – Contemporary circus for young audiences | Cie. Youkali",
+);
+const pageDescription = t(
+  "ON THE MOON verbindet Tanz, Luftakrobatik, Physical Theatre und Live-Musik zu einem interaktiven Zirkusstück für Menschen ab 6 Jahren.",
+  "ON THE MOON combines dance, aerial acrobatics, physical theatre and live music in an interactive circus performance for ages 6 and up.",
+);
+const shareImageUrl = `${siteUrl}imgs/otm-1.webp`;
+const { upcoming } = getSchedule();
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -120,6 +82,7 @@ const structuredData = {
       name: "Cie. Youkali",
       url: siteUrl,
       email: "info@valeavolcker.com",
+      sameAs: ["https://www.instagram.com/youkali.cie/"],
       address: {
         "@type": "PostalAddress",
         streetAddress: "Morgenstrasse 30",
@@ -133,57 +96,48 @@ const structuredData = {
       "@id": `${siteUrl}#website`,
       url: siteUrl,
       name: "Cie. Youkali",
-      inLanguage: "de-CH",
+      inLanguage: ["de-CH", "en"],
       publisher: { "@id": `${siteUrl}#organization` },
     },
-    ...[
-      [
-        "2026-10-23T20:00:00+02:00",
-        "https://zirkusquartier.ch/veranstaltungen/on-the-moon/?vorstellung=25959",
-      ],
-      [
-        "2026-10-24T18:00:00+02:00",
-        "https://zirkusquartier.ch/veranstaltungen/on-the-moon/?vorstellung=25960",
-      ],
-      [
-        "2026-10-25T17:00:00+01:00",
-        "https://zirkusquartier.ch/veranstaltungen/on-the-moon/?vorstellung=25961",
-      ],
-    ].map(([startDate, url]) => ({
-      "@type": "Event",
-      name: "ON THE MOON – Cie. Youkali",
-      url,
-      startDate,
-      eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      image: [shareImageUrl],
-      description: pageDescription,
-      location: {
-        "@type": "Place",
-        name: "Zirkusquartier Zürich",
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "Hohlstrasse 256",
-          postalCode: "8004",
-          addressLocality: "Zürich",
-          addressCountry: "CH",
+    ...upcoming
+      .filter(event => event.kind === "show")
+      .map(({ start, end, url, venue, city }) => ({
+        "@type": "Event",
+        name: "ON THE MOON – Cie. Youkali",
+        url,
+        startDate: start,
+        endDate: end,
+        eventStatus: "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        image: [shareImageUrl],
+        description: pageDescription,
+        location: {
+          "@type": "Place",
+          name: venue,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: city,
+            addressCountry: "CH",
+          },
         },
-      },
-      organizer: { "@id": `${siteUrl}#organization` },
-      performer: { "@id": `${siteUrl}#organization` },
-    })),
+        organizer: { "@id": `${siteUrl}#organization` },
+        performer: { "@id": `${siteUrl}#organization` },
+      })),
   ],
 };
 ---
 
-<html lang="de" class="scroll-smooth">
+<html lang={lang} class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="canonical" href={siteUrl} />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="alternate" hreflang="de" href={siteUrl} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}en/`} />
+    <link rel="alternate" hreflang="x-default" href={siteUrl} />
     <link
       rel="preload"
       href="/fonts/manrope-latin-wght-normal.woff2"
@@ -193,15 +147,15 @@ const structuredData = {
     />
     <meta name="description" content={pageDescription} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="de_CH" />
+    <meta property="og:locale" content={t("de_CH", "en_GB")} />
     <meta property="og:site_name" content="Cie. Youkali" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
-    <meta property="og:url" content={siteUrl} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={shareImageUrl} />
     <meta
       property="og:image:alt"
-      content="Szene aus ON THE MOON der Cie. Youkali"
+      content={t("Szene aus ON THE MOON der Cie. Youkali", "Scene from ON THE MOON by Cie. Youkali")}
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
@@ -248,17 +202,41 @@ const structuredData = {
           class="h-full w-full object-cover object-center"
         />
       </div>
-      <div class="relative z-10 mt-8 px-6 py-12 md:px-10">
-        <p
-          data-reveal="hero"
-          class="-mt-6 mb-10 pl-1 text-[2rem] font-semibold uppercase tracking-[0.15em] opacity-90"
-        >
-          Cie. Youkali
-        </p>
+      <div class="relative z-10 w-full px-6 pt-7 pb-24 sm:pt-14 md:px-10">
+        <div class="mb-10 flex items-center justify-between gap-2">
+          <p data-reveal="hero" class="text-[clamp(1rem,5vw,2rem)] font-semibold uppercase tracking-[0.12em] sm:pl-1">
+            Cie. Youkali
+          </p>
+          <div class="flex items-center gap-1 sm:gap-5">
+            <nav
+              aria-label={t("Sprache", "Language")}
+              class="flex shrink-0 rounded-full border border-[#a774be99] bg-[#0c0911c9] text-[13px] font-semibold leading-none tracking-wide"
+            >
+              {(["de", "en"] as const).map(code => (
+                <a
+                  href={code === "de" ? "/" : "/en/"}
+                  hreflang={code}
+                  lang={code}
+                  aria-label={code === "de" ? "Deutsch" : "English"}
+                  aria-current={lang === code ? "page" : undefined}
+                  class:list={[
+                    "group relative inline-flex h-9 w-10 items-center justify-center uppercase transition active:brightness-90 first:rounded-l-full first:pl-0.5 last:rounded-r-full last:pr-0.5 after:absolute after:inset-x-0 after:-inset-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white min-[621px]:w-[45px]",
+                    lang === code
+                      ? "bg-[#79438e] text-white shadow-[inset_0_1px_0_#ffffff13] hover:brightness-108"
+                      : "text-[#c5bdcb] hover:bg-white/5 hover:text-white",
+                  ]}
+                >
+                  <span class="pointer-events-none transition-transform group-active:translate-y-px">{code}</span>
+                </a>
+              ))}
+            </nav>
+            <Instagram />
+          </div>
+        </div>
         <h1
           data-reveal="hero"
           style="--entrance-delay: 100ms"
-          class="mb-4 text-[clamp(6rem,26vw,9rem)] font-bold leading-none tracking-[0.03em] [text-shadow:2px_4px_20px_rgba(0,0,0,0.5)]"
+          class="mb-4 text-[min(25vw,9rem)] font-bold leading-none tracking-[0.03em] [text-shadow:2px_4px_20px_rgba(0,0,0,0.5)]"
         >
           ON THE MOON
         </h1>
@@ -271,7 +249,7 @@ const structuredData = {
       <a
         href="#about"
         class="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-white/70 transition hover:text-white hover:no-underline"
-        aria-label="Scroll down"
+        aria-label={t("Zum Stück", "About the show")}
       >
         <svg
           class="motion-safe:animate-bounce"
@@ -290,94 +268,36 @@ const structuredData = {
     <!-- About Section -->
     <section id="about" class="bg-zinc-950 py-16 md:py-24">
       <div data-reveal-group class="mx-auto w-full max-w-[900px] px-6 md:px-8">
-        <p
-          class="mb-8 text-[1.15rem] font-normal leading-[1.8] sm:text-[1.35rem]"
-        >
-          Umwoben von Geschichten, gehört er bisher nur den Träumenden und sich
-          selbst. Doch was, wenn wieder Menschen auf dem Mond landen? Wenn der
-          Mond erobert und dauerhaft bewohnt wird?
-        </p>
-        <p class="mb-6">
-          ON THE MOON beschäftigt sich mit Besitz, anhand des Umgangs von
-          Menschen mit dem Mond. Drei Performer:innen und ein Musiker begeben
-          sich auf eine bilderreiche Reise ins All und erforschen zwischen
-          Fakten und Fantasie ungewöhnliche Zukunftsutopien. Mit Luftakrobatik,
-          Physical Theatre und Live-Sound geht das Projekt innovative Wege im
-          zeitgenössischen Zirkus: Es verbindet Wissenschaft mit Zirkus in
-          weitgehendem Sinne und lädt das Publikum zu einer spielerischen Reise
-          ein.
-        </p>
-        <p class="mb-6">
-          Im Frühjahr 2025 wurde das Projekt von Migros Kulturprozent für eine
-          Ideationsphase unterstützt. Ab Juni 2026 startet die Stückkreation, in
-          Koproduktion mit dem Zirkusquartier Zürich, begleitet von
-          Wissenschaftler:innen der ETH Zürich und der Uni Bern.
-        </p>
-        <div
-          class="mt-12 flex flex-col gap-4 pt-8 uppercase opacity-80 md:flex-row md:flex-wrap md:gap-6"
-        >
-          <span
-            class="inline-flex items-center before:mr-3 before:inline-block before:size-1.5 before:rounded-full before:bg-[#9b59b6] before:content-['']"
-            >Ab 6 Jahren</span
-          >
-          <span
-            class="inline-flex items-center before:mr-3 before:inline-block before:size-1.5 before:rounded-full before:bg-[#9b59b6] before:content-['']"
-            >Dauer: ca. 60 Minuten</span
-          >
-          <span
-            class="inline-flex items-center before:mr-3 before:inline-block before:size-1.5 before:rounded-full before:bg-[#9b59b6] before:content-['']"
-            >Spielbar in Theatern und Turnhallen</span
-          >
+        {description[lang].map((paragraph, index) => (
+          <p class={index === 0 ? "mb-8 text-xl leading-[1.65] sm:text-2xl sm:leading-[1.65]" : "mb-6"}>
+            {paragraph}
+          </p>
+        ))}
+        <dl class="mt-12 grid grid-cols-[max-content_1fr] gap-x-[clamp(20px,7%,52px)] gap-y-1.5 max-[450px]:text-[15px]">
+          <dt class="text-zinc-400">{t("Alter", "Age")}</dt>
+          <dd>{t("Ab 6 Jahren", "6 and up")}</dd>
+          <dt class="text-zinc-400">{t("Dauer", "Duration")}</dt>
+          <dd>{t("Ca. 60 Minuten", "Approx. 60 minutes")}</dd>
+          <dt class="text-zinc-400">{t("Spielorte", "Venues")}</dt>
+          <dd>{t("Theater und Turnhallen", "Theatres and school gyms")}</dd>
+        </dl>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a class="action-link" href="https://www.schuleundkultur.zh.ch/veranstaltung/13729/on-the-moon" target="_blank" rel="noopener noreferrer">
+            {t("Angebot für Schulen (Kanton Zürich)", "For schools in the canton of Zurich")}
+          </a>
+          <a class="action-link" href="/TechRider_ONTHEMOON_Theater.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer">
+            {t("Technical Rider Theater", "Technical rider for theatres")} <span class="ml-2 text-xs opacity-75">PDF</span>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- Gallery Section -->
     <section data-reveal class="bg-zinc-950 py-10 md:py-14">
-      <Gallery />
+      <Gallery {lang} />
     </section>
 
-    <!-- Dates Section -->
-    <section id="dates" class="bg-zinc-950 py-16 md:py-24">
-      <div class="mx-auto w-full max-w-[900px] px-6 md:px-8">
-        <h2
-          data-reveal
-          class="mb-8 text-[clamp(2.5rem,6vw,4rem)] font-extrabold leading-tight"
-        >
-          Daten
-        </h2>
-        <div data-reveal-group class="flex flex-col gap-6">
-          {
-            performanceDates.map((performance) => (
-              <article class="border-l-[3px] border-transparent bg-white/[0.03] p-6 transition hover:border-[#9b59b6] hover:bg-[#9b59b6]/10 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-x-6">
-                <time class="block text-sm uppercase tracking-[0.015em] opacity-50 sm:col-start-1 sm:row-start-1 sm:self-center">
-                  {performance.date}
-                </time>
-                <p class="mb-0 mt-3 text-[1.15rem] font-normal leading-snug sm:col-span-2 sm:row-start-2 sm:text-[1.35rem]">
-                  {performance.title}
-                </p>
-                {performance.url && (
-                  <a
-                    href={performance.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-[#9b59b6] px-6 py-2 text-sm font-semibold uppercase tracking-[0.06em] text-white no-underline transition hover:bg-[#9b59b6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b978d4] sm:col-start-2 sm:row-start-1 sm:mt-0"
-                    aria-label={`${performance.buttonLabel}: ${performance.title} (öffnet in neuem Tab)`}
-                  >
-                    {performance.buttonLabel}
-                  </a>
-                )}
-                {performance.ticketStatus && (
-                  <span class="mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 px-6 py-2 text-sm font-medium uppercase tracking-[0.04em] text-white/55 sm:col-start-2 sm:row-start-1 sm:mt-0">
-                    {performance.ticketStatus}
-                  </span>
-                )}
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
+    <Dates {lang} />
 
     <!-- Team Section -->
     <section id="team" class="bg-[#111] py-16 md:py-[4.5rem]">
@@ -386,13 +306,13 @@ const structuredData = {
           data-reveal
           class="mb-8 text-[clamp(2.5rem,6vw,4rem)] font-extrabold leading-tight"
         >
-          Mitwirkende
+          {t("Mitwirkende", "Team")}
         </h2>
         <div class="grid gap-6 md:gap-7">
           <div data-reveal-group class="grid gap-x-10 gap-y-6 md:grid-cols-2">
             <div class="flex flex-col gap-1 py-1">
-              <span class="text-sm uppercase tracking-[0.015em] opacity-40"
-                >Künstlerische Leitung, Produktionsleitung</span
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400"
+                >{t("Künstlerische Leitung, Produktionsleitung", "Artistic direction, production management")}</span
               >
               <span class="leading-[1.42]"
                 ><a
@@ -404,8 +324,8 @@ const structuredData = {
               >
             </div>
             <div class="flex flex-col gap-1 py-1">
-              <span class="text-sm uppercase tracking-[0.015em] opacity-40"
-                >Künstlerische Assistenz</span
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400"
+                >{t("Künstlerische Assistenz", "Artistic assistance")}</span
               >
               <span class="leading-[1.42]"
                 ><a
@@ -417,7 +337,7 @@ const structuredData = {
               >
             </div>
             <div class="flex flex-col gap-1 py-1">
-              <span class="text-sm uppercase tracking-[0.015em] opacity-40"
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400"
                 >Performance</span
               >
               <span class="flex flex-col leading-[1.42]">
@@ -440,8 +360,8 @@ const structuredData = {
               </span>
             </div>
             <div class="flex flex-col gap-1 py-1">
-              <span class="text-sm uppercase tracking-[0.015em] opacity-40"
-                >Live-Musik & Foley</span
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400"
+                >{t("Live-Musik & Foley", "Live music & Foley")}</span
               >
               <span class="leading-[1.42]"
                 ><a
@@ -453,8 +373,8 @@ const structuredData = {
               >
             </div>
             <div class="flex flex-col gap-1 py-1">
-              <span class="text-sm uppercase tracking-[0.015em] opacity-40"
-                >Choreografie</span
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400"
+                >{t("Choreografie", "Choreography")}</span
               >
               <span class="leading-[1.42]"
                 ><a
@@ -466,14 +386,14 @@ const structuredData = {
               >
             </div>
             <div class="flex flex-col gap-1 py-1">
-              <span class="text-sm uppercase tracking-[0.015em] opacity-40"
-                >End-Regie</span
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400"
+                >{t("End-Regie", "Final direction")}</span
               >
               <span class="leading-[1.42]">Patrice Bussy</span>
             </div>
             <div class="flex flex-col gap-1 py-1">
-              <span class="text-sm uppercase tracking-[0.015em] opacity-40"
-                >Tanz-Coaching & Projektmentoring</span
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400"
+                >{t("Tanz-Coaching & Projektmentoring", "Dance coaching & project mentoring")}</span
               >
               <span class="leading-[1.42]"
                 ><a
@@ -485,8 +405,8 @@ const structuredData = {
               >
             </div>
             <div class="flex flex-col gap-1 py-1">
-              <span class="text-sm uppercase tracking-[0.015em] opacity-40"
-                >Luftakrobatik Coaching</span
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400"
+                >{t("Luftakrobatik Coaching", "Aerial coaching")}</span
               >
               <span class="leading-[1.42]"
                 ><a
@@ -498,14 +418,14 @@ const structuredData = {
               >
             </div>
             <div class="flex flex-col gap-1 py-1">
-              <span class="text-sm uppercase tracking-[0.015em] opacity-40"
-                >Kostüme</span
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400"
+                >{t("Kostüme", "Costumes")}</span
               >
               <span class="leading-[1.42]">Jope Schneider</span>
             </div>
             <div class="flex flex-col gap-1 py-1">
-              <span class="text-sm uppercase tracking-[0.015em] opacity-40"
-                >Bühnenbild</span
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400"
+                >{t("Bühnenbild", "Set design")}</span
               >
               <span class="leading-[1.42]"
                 ><a
@@ -517,24 +437,24 @@ const structuredData = {
               >
             </div>
             <div class="flex flex-col gap-1 py-1">
-              <span class="text-sm uppercase tracking-[0.015em] opacity-40"
-                >Vermittlung</span
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400"
+                >{t("Vermittlung", "Arts education")}</span
               >
               <span class="leading-[1.42]">Mira Maeder</span>
             </div>
             <div class="flex flex-col gap-1 py-1">
-              <span class="text-sm uppercase tracking-[0.015em] opacity-40"
-                >Wissenschaftliche Begleitung</span
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400"
+                >{t("Wissenschaftliche Begleitung", "Scientific advisers")}</span
               >
               <span class="flex flex-col leading-[1.42]">
-                <span>Prof. Audrey Vorburger (Uni Bern)</span>
+                <span>Prof. Audrey Vorburger ({t("Uni Bern", "University of Bern")})</span>
                 <span>Dr. Anna Mittelholz (ETH Zürich)</span>
                 <span>Prof. Dr. Henner Busemann (ETH Zürich)</span>
               </span>
             </div>
             <div class="flex flex-col gap-1 py-1">
-              <span class="text-sm uppercase tracking-[0.015em] opacity-40"
-                >Lichttechnik</span
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400"
+                >{t("Lichttechnik", "Lighting")}</span
               >
               <span class="flex flex-col leading-[1.42]">
                 <span>Zora Brändle</span>
@@ -542,10 +462,16 @@ const structuredData = {
               </span>
             </div>
             <div class="flex flex-col gap-1 py-1">
-              <span class="text-sm uppercase tracking-[0.015em] opacity-40"
-                >Rigging Beratung</span
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400"
+                >{t("Rigging Beratung", "Rigging consultant")}</span
               >
               <span class="leading-[1.42]">Duncan Cown</span>
+            </div>
+            <div class="flex flex-col gap-1 py-1">
+              <span class="text-sm uppercase tracking-[0.015em] text-zinc-400">
+                {t("Diffusion", "Tour booking")}
+              </span>
+              <span class="leading-[1.42]">Catalina Schriber</span>
             </div>
           </div>
         </div>
@@ -555,23 +481,25 @@ const structuredData = {
     <!-- Video Section -->
     <section id="video" class="bg-[#111] py-16 md:py-24">
       <div class="mx-auto w-full max-w-[900px] px-6 md:px-8">
-        <h2
-          data-reveal
-          class="mb-8 text-[clamp(2.5rem,6vw,4rem)] font-extrabold leading-tight"
-        >
-          Teaser
-        </h2>
-        <div data-reveal class="relative aspect-video overflow-hidden rounded">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/4iZVH2jsz0E?rel=0"
-            title="ON THE MOON – Ideationsphase"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-            loading="lazy"
-            class="absolute inset-0 h-full w-full"></iframe>
-        </div>
+        {[
+          { title: "Trailer", id: "Yn5ACU6XJZE" },
+          { title: t("Ideationsphase 2025", "Ideation phase 2025"), id: "4iZVH2jsz0E" },
+        ].map(video => (
+          <div class="mt-14 first:mt-0">
+            <h2 data-reveal class="mb-8 text-[clamp(min(10vw,2.5rem),6vw,4rem)] font-extrabold leading-tight">
+              {video.title}
+            </h2>
+            <iframe
+              data-reveal
+              src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`}
+              title={`ON THE MOON – ${video.title}`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+              loading="lazy"
+              class="aspect-video w-full rounded"></iframe>
+          </div>
+        ))}
         <p class="mb-0 mt-4 text-sm opacity-60">
           © Michael Gärtner, Wetzikon TV
         </p>
@@ -585,27 +513,38 @@ const structuredData = {
           data-reveal
           class="mb-8 text-[clamp(2.5rem,6vw,4rem)] font-extrabold leading-tight"
         >
-          Kontakt
+          {t("Kontakt", "Contact")}
         </h2>
         <div data-reveal-group class="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12">
+          {[
+            {
+              role: t("Produktion & Diffusion", "Production & tour booking"),
+              name: "Catalina Schriber",
+              email: "catalina.schriber@gmail.com",
+            },
+            {
+              role: t("Künstlerische Leitung", "Artistic direction"),
+              name: "Valea Völcker",
+              email: "info@valeavolcker.com",
+            },
+          ].map(contact => (
+            <div>
+              <h3 class="mb-4 text-base uppercase tracking-[0.015em] text-zinc-400">{contact.role}</h3>
+              <p class="mb-2">{contact.name}</p>
+              <a class="border-b border-white/30 text-zinc-200 hover:border-white" href={`mailto:${contact.email}`}>
+                {contact.email}
+              </a>
+            </div>
+          ))}
           <div>
-            <h3 class="mb-4 text-base uppercase tracking-[0.015em] opacity-40">
-              Produktionsleitung
-            </h3>
-            <p class="mb-2">Valea Völcker</p>
-            <p class="mb-2">
-              <a
-                class="border-b border-white/30 text-zinc-200 transition hover:border-white hover:text-white hover:no-underline"
-                href="mailto:info@valeavolcker.com">info@valeavolcker.com</a
-              >
-            </p>
-          </div>
-          <div>
-            <h3 class="mb-4 text-base uppercase tracking-[0.015em] opacity-40">
-              Verein Youkali – Cie. Youkali
+            <h3 class="mb-4 text-base uppercase tracking-[0.015em] text-zinc-400">
+              {t("Verein Youkali – Cie. Youkali", "Youkali Association – Cie. Youkali")}
             </h3>
             <p class="mb-2">Morgenstrasse 30</p>
             <p class="mb-2">8620 Wetzikon</p>
+          </div>
+          <div>
+            <Instagram>@youkali.cie</Instagram>
           </div>
         </div>
       </div>
@@ -615,8 +554,8 @@ const structuredData = {
     <footer class="bg-[#111] py-16 text-center">
       <div class="mx-auto w-full max-w-[900px] px-6 md:px-8">
         <div class="mb-12">
-          <p class="mb-8 text-sm uppercase tracking-[0.015em] opacity-40">
-            In Zusammenarbeit mit
+          <p class="mb-8 text-sm uppercase tracking-[0.015em] text-zinc-400">
+            {t("In Zusammenarbeit mit", "In collaboration with")}
           </p>
           <div data-reveal-group class="flex flex-wrap items-center justify-center gap-10">
             <a href="https://ethz.ch/" target="_blank" rel="noopener"
@@ -653,8 +592,8 @@ const structuredData = {
           </div>
         </div>
         <div>
-          <p class="mb-8 text-sm uppercase tracking-[0.015em] opacity-40">
-            Unterstützt von
+          <p class="mb-8 text-sm uppercase tracking-[0.015em] text-zinc-400">
+            {t("Unterstützt von", "Supported by")}
           </p>
           <div
             data-reveal-group
